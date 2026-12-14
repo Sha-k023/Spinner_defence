@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="ja">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+    <title>スピナー・ディフェンス</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Yusei+Magic&family=Zen+Maru+Gothic:wght@500;700&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/peerjs@1.5.4/dist/peerjs.min.js"></script>
+</head>
+
+<body>
+    <div id="start" role="dialog" aria-labelledby="stt">
+        <div class="page">
+            <header>
+                <h2 id="stt"><span>スピナー・</span><span>ディフェンス</span></h2>
+                <p>転がってくる丸めたストレスを、<br>くるくる回して吹き飛ばせ。</p>
+                <div class="stsel"><button id="stPrev" aria-label="前のステージ">◀</button><span id="stg"></span><button
+                        id="stNext" aria-label="次のステージ">▶</button></div>
+                <p id="spv"></p>
+            </header>
+            <div class="demo"><canvas id="hero" role="button" tabindex="0" aria-label="スピナーを回す"></canvas>
+                <p class="hint">スピナーをタップすると勢いよく回ります</p>
+            </div>
+            <ol class="how">
+                <li><b>① 置く</b>スピナーを<br>机に置く</li>
+                <li><b>② 守る</b>敵を呼んで<br>迎え撃つ</li>
+                <li><b>③ 育てる</b>タップして<br>強化・売却</li>
+            </ol>
+            <ul class="foes">
+                <li><canvas data-k="n" width="128" height="128"></canvas>ふつう</li>
+                <li><canvas data-k="f" width="128" height="128"></canvas>すばやい</li>
+                <li><canvas data-k="t" width="128" height="128"></canvas>かたい</li>
+            </ul>
+            <div class="menu"><button id="squadBtn"><span>編成</span><small id="mini"></small></button><button
+                    id="gachaBtn"><span>ガチャ</span><small id="gachaSP"></small></button><button
+                    id="vsBtn"><span>対戦</span><small>ベータ</small></button><button id="play">スタート</button></div>
+        </div>
+    </div>
+    <div id="squad" role="dialog" aria-modal="true" aria-labelledby="sqt" hidden>
+        <div class="page sq">
+            <h2 id="sqt">編成</h2>
+            <p>持っていくスピナーを選んでください（4つまで）。</p>
+            <div id="slots"></div>
+            <div id="team"></div>
+            <button id="done">決定</button>
+        </div>
+    </div>
+    <div id="pause" role="dialog" aria-modal="true" aria-labelledby="pt"><b id="pt">中断中</b>
+        <p>ゲームは止まっています。</p><button class="go" id="resume">再開する</button><button id="quit">やめてタイトルへ</button>
+    </div>
+    <div id="gacha" role="dialog" aria-modal="true" aria-labelledby="gt" hidden>
+        <div class="page gc">
+            <h2 id="gt">ガチャ</h2>
+            <button id="glist" aria-expanded="false" aria-controls="gpool">内容</button>
+            <div id="gpool" hidden></div>
+            <svg id="gm" viewBox="0 0 160 190" role="img" aria-label="ガチャガチャの機械">
+                <rect x="30" y="100" width="100" height="80" rx="10" fill="#e2573c" stroke="#9c3521" stroke-width="3" />
+                <circle cx="80" cy="62" r="52" fill="#dff3ff" stroke="#5b86b5" stroke-width="3" />
+                <circle cx="56" cy="72" r="14" fill="#ffc233" />
+                <circle cx="86" cy="78" r="14" fill="#ff4f8b" />
+                <circle cx="106" cy="56" r="14" fill="#3fd5e8" />
+                <circle cx="74" cy="46" r="14" fill="#a78bfa" />
+                <circle cx="48" cy="46" r="12" fill="#6be08a" />
+                <g id="gknob">
+                    <circle cx="80" cy="128" r="16" fill="#fbf3df" stroke="#9c3521" stroke-width="3" />
+                    <rect x="76" y="116" width="8" height="24" rx="3" fill="#9c3521" />
+                </g>
+                <rect x="56" y="152" width="48" height="22" rx="6" fill="#3a2a1a" />
+                <g id="gcap">
+                    <circle cx="80" cy="163" r="11" fill="#ffc233" stroke="#a0700a" stroke-width="2" />
+                </g>
+            </svg>
+            <div id="gsp2"></div>
+            <div id="gmsg" role="status"></div>
+            <div id="ghit" hidden><canvas id="gcv" width="240" height="240" aria-hidden="true"></canvas>
+                <div><b id="gname"></b>
+                    <ul id="gstat"></ul>
+                    <p id="gdesc"></p><button id="gok">とじる</button>
+                </div>
+            </div>
+            <button id="gpull">ガチャを引く｜15 SP</button>
+            <button id="gback">もどる</button>
+        </div>
+    </div>
+    <div id="vs" role="dialog" aria-modal="true" aria-labelledby="vst" hidden>
+        <div class="page vs">
+            <h2 id="vst">対戦ロビー</h2>
+            <p id="vsst" role="status"></p>
+            <div class="vsrow"><button id="vsCoop" class="on" aria-pressed="true">協力</button><button id="vsDuel"
+                    aria-pressed="false">1v1</button></div>
+            <input id="vsc" inputmode="numeric" maxlength="4" placeholder="0000" aria-label="4けたの合言葉"
+                autocomplete="off">
+            <button id="vsJoin" class="go">入室</button>
+            <ul id="vsList" aria-label="部屋にいる人"></ul>
+            <button id="vsRdy" disabled>準備OK</button>
+            <button id="vsBack">もどる</button>
+        </div>
+    </div>
+    <div id="result" role="dialog" aria-modal="true" aria-labelledby="rt" hidden>
+        <div class="page rs">
+            <h2 id="rt"></h2>
+            <div id="stars" hidden></div>
+            <ul id="rstat"></ul>
+            <div id="rsp"></div>
+            <div class="rbtn"><button id="again">もう一度あそぶ</button><button id="edit">タイトルへ</button></div>
+        </div>
+    </div>
+    <div class="app" inert>
+        <section class="stage" id="stage">
+            <canvas id="cv" width="960" height="576" aria-label="ゲーム画面"></canvas>
+            <canvas id="opp" hidden aria-label="相手の場所"></canvas>
+            <div id="vsbar" hidden><span id="vsO"></span><b>VS</b><span id="vsM"></span></div>
+            <div id="pop" hidden></div>
+
+        </section>
+        <div id="toast" role="status"></div>
+        <div class="tray">
+            <div class="hd">
+                <h1>スピナー・ディフェンス</h1>
+                <div class="notes">
+                    <div class="note"><small>基地HP</small><b id="sl">100</b></div>
+                    <div class="note"><small>コイン</small><b id="sm">120</b></div>
+                    <div class="note"><small id="sg">1-1 ウェーブ</small><b><span id="sw">0</span>/<span
+                                id="sx">5</span></b></div>
+                </div>
+            </div>
+            <div id="shop"></div>
+            <div class="side">
+                <div id="info">マスをタップしてスピナーを置こう。</div>
+                <div class="ctl"><button class="go" id="go">ウェーブ開始</button><button id="auto" aria-pressed="false">常時
+                        OFF</button><button id="home">中断</button></div>
+            </div>
+        </div>
+    </div>
+    <script src="js/stage.js"></script>
+    <script src="js/background.js"></script>
+    <script src="js/state-ui.js"></script>
+    <script src="js/game.js"></script>
+    <script src="js/draw.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/net.js"></script>
+    <script src="js/boot.js"></script>
+</body>
+
+</html>

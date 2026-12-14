@@ -1,0 +1,1356 @@
+:root {
+    --bg: #efe6d6;
+    --panel: #fbf6ea;
+    --fg: #3a2a1a;
+    --mute: #7d6a52;
+    --line: #dccfb4;
+    --acc: #e2573c;
+    --accfg: #fff;
+    --coin: #c98a10;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px)
+}
+
+@media (prefers-color-scheme:dark) {
+    :root:not([data-theme="light"]) {
+        --bg: #1f1912;
+        --panel: #2a2219;
+        --fg: #f1e7d3;
+        --mute: #b6a58a;
+        --line: #43372a;
+        --acc: #f0714f;
+        --accfg: #2a1006;
+        --coin: #f0c35a;
+        color-scheme: dark
+    }
+}
+
+:root[data-theme="dark"] {
+    --bg: #1f1912;
+    --panel: #2a2219;
+    --fg: #f1e7d3;
+    --mute: #b6a58a;
+    --line: #43372a;
+    --acc: #f0714f;
+    --accfg: #2a1006;
+    --coin: #f0c35a;
+    color-scheme: dark
+}
+
+html {
+    height: 100%;
+    scroll-padding-top: env(safe-area-inset-top, 0px)
+}
+
+* {
+    box-sizing: border-box
+}
+
+body {
+    margin: 0;
+    height: 100%;
+    overflow: hidden;
+    background: var(--bg);
+    color: var(--fg);
+    font: 500 14px/1.5 "Zen Maru Gothic", system-ui, sans-serif
+}
+
+.app {
+    height: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 14px 20px 18px;
+    display: grid;
+    grid-template-rows: minmax(0, 1fr) auto;
+    gap: 10px
+}
+
+.stage {
+    position: relative;
+    min-width: 0;
+    min-height: 0;
+    padding: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center
+}
+
+canvas {
+    display: block;
+    border-radius: 16px;
+    box-shadow: 0 0 0 6px var(--panel), 0 0 0 7px var(--line), 0 14px 28px rgba(60, 35, 10, .3);
+    touch-action: manipulation
+}
+
+.tray {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) 280px;
+    gap: 16px;
+    align-items: center;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 18px;
+    padding: 12px 14px
+}
+
+.hd {
+    display: flex;
+    flex-direction: column;
+    gap: 8px
+}
+
+h1 {
+    margin: 0;
+    font: 400 17px/1.2 "Yusei Magic", "Zen Maru Gothic", sans-serif;
+    letter-spacing: .04em
+}
+
+.notes {
+    display: flex;
+    gap: 10px
+}
+
+.note {
+    display: flex;
+    flex-direction: column;
+    min-width: 76px;
+    padding: 5px 12px 7px;
+    background: #ffe58a;
+    color: #3a2a1a;
+    border-radius: 2px 2px 8px 2px;
+    box-shadow: 0 3px 6px rgba(60, 35, 10, .25);
+    transform: rotate(-2deg)
+}
+
+.note:nth-child(2) {
+    background: #ffc9d6;
+    transform: rotate(1.5deg)
+}
+
+.note:nth-child(3) {
+    background: #c8e4ff;
+    transform: rotate(-1deg)
+}
+
+.note small {
+    font-size: 11px;
+    color: #6b5a40
+}
+
+.note b {
+    font: 400 22px/1.2 "Yusei Magic", sans-serif
+}
+
+button {
+    font: 700 14px "Zen Maru Gothic", sans-serif;
+    color: var(--fg);
+    background: var(--bg);
+    border: 1px solid var(--line);
+    border-bottom-width: 3px;
+    border-radius: 12px;
+    padding: 8px 12px;
+    cursor: pointer
+}
+
+button:focus-visible {
+    outline: 2px solid var(--acc);
+    outline-offset: 2px
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed
+}
+
+button.on {
+    border-color: var(--acc);
+    background: color-mix(in srgb, var(--acc) 14%, var(--panel))
+}
+
+#shop {
+    display: grid;
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 8px
+}
+
+.tw {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    padding: 8px 6px;
+    font-size: 13px
+}
+
+.tw div span {
+    display: none
+}
+
+.tw em {
+    font-style: normal;
+    font-size: 13px;
+    color: var(--coin)
+}
+
+.tw em::before {
+    content: "";
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    margin-right: 4px;
+    border-radius: 50%;
+    background: var(--coin)
+}
+
+.dot {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background: radial-gradient(circle, #fff 0 18%, transparent 19%), var(--c);
+    box-shadow: inset 0 0 0 6px rgba(0, 0, 0, .16), 0 0 0 1px rgba(0, 0, 0, .28)
+}
+
+.side {
+    display: flex;
+    flex-direction: column;
+    gap: 6px
+}
+
+#info {
+    height: 64px;
+    overflow: hidden;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-content: flex-start;
+    font-size: 12px;
+    color: var(--mute);
+    line-height: 1.45
+}
+
+#info>span {
+    flex-basis: 100%;
+    color: var(--fg);
+    font-weight: 700
+}
+
+#info button {
+    padding: 4px 10px;
+    font-size: 12px
+}
+
+.ctl {
+    display: grid;
+    grid-template-columns: 1fr auto auto;
+    gap: 6px
+}
+
+.go {
+    background: var(--acc);
+    border-color: color-mix(in srgb, var(--acc) 70%, #000);
+    color: var(--accfg)
+}
+
+#msg {
+    position: absolute;
+    inset: 8px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(40, 28, 16, .88);
+    color: #fff;
+    border-radius: 16px;
+    text-align: center;
+    padding: 20px
+}
+
+#msg b {
+    font: 400 32px "Yusei Magic", sans-serif
+}
+
+#msg {
+    z-index: 3
+}
+
+#pop {
+    position: absolute;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    align-items: center;
+    padding: 8px 10px;
+    background: var(--panel);
+    color: var(--fg);
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    box-shadow: 0 6px 16px rgba(60, 35, 10, .35);
+    white-space: nowrap;
+    font-size: 12px
+}
+
+#pop[hidden] {
+    display: none
+}
+
+#pop>span {
+    font-weight: 700;
+    white-space: pre;
+    align-self: flex-start;
+    line-height: 1.6
+}
+
+#pop>div {
+    display: flex;
+    gap: 6px
+}
+
+#pop button {
+    padding: 4px 10px;
+    font-size: 12px
+}
+
+#pause {
+    position: fixed;
+    inset: 0;
+    z-index: 7;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 14px;
+    background: rgba(40, 28, 16, .88);
+    color: #fff;
+    text-align: center;
+    padding: 20px
+}
+
+#pause.show {
+    display: flex
+}
+
+#pause b {
+    font: 400 32px "Yusei Magic", sans-serif
+}
+
+#pause p {
+    margin: 0 0 6px;
+    font-size: 13px;
+    color: #e9dcc2
+}
+
+#pause button {
+    min-width: 200px
+}
+
+#result,
+#gacha,
+#vs {
+    position: fixed;
+    inset: 0;
+    z-index: 6;
+    overflow: auto;
+    display: flex;
+    padding: 28px 16px 20px;
+    background: repeating-linear-gradient(90deg, transparent 0 118px, rgba(70, 40, 10, .22) 118px 120px), repeating-linear-gradient(90deg, #dcbd90 0 120px, #d3b284 120px 240px, #dfc398 240px 360px);
+    user-select: none;
+    -webkit-user-select: none
+}
+
+#result[hidden],
+#gacha[hidden],
+#vs[hidden] {
+    display: none
+}
+
+.page.rs,
+.page.gc {
+    max-width: 420px;
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.page.rs h2 {
+    font-size: clamp(20px, 6.4vw, 30px);
+    white-space: nowrap
+}
+
+.page.gc h2 {
+    font-size: 28px
+}
+
+#gm {
+    width: auto;
+    height: min(200px, 26vh);
+    margin: 0 auto;
+    display: block
+}
+
+.page.gc {
+    gap: 8px;
+    padding-top: 20px;
+    padding-bottom: 14px
+}
+
+#gsp2 {
+    font: 400 18px "Yusei Magic", "Zen Maru Gothic", sans-serif
+}
+
+#gmsg {
+    min-height: 1.5em;
+    font-size: 13px;
+    color: #6d5a42
+}
+
+#ghit {
+    position: absolute;
+    z-index: 4;
+    top: 50%;
+    left: 12px;
+    right: 12px;
+    transform: translateY(-50%);
+    display: grid;
+    grid-template-columns: 96px minmax(0, 1fr);
+    gap: 12px;
+    align-items: center;
+    text-align: left;
+    padding: 14px;
+    background: #fffdf5;
+    border: 2px solid #cdbb93;
+    border-radius: 14px;
+    box-shadow: 0 0 0 100vmax rgba(40, 28, 16, .55), 0 12px 28px rgba(50, 28, 5, .4)
+}
+
+#gok {
+    margin-top: 8px;
+    padding: 4px 16px;
+    font-size: 13px;
+    color: #3a2a1a;
+    background: #fff;
+    border-color: #d8ccae
+}
+
+#ghit[hidden] {
+    display: none
+}
+
+#glist {
+    position: absolute;
+    top: 14px;
+    right: 12px;
+    padding: 2px 10px;
+    font-size: 12px;
+    color: #3a2a1a;
+    background: #fff;
+    border-color: #d8ccae
+}
+
+#gpool {
+    position: absolute;
+    z-index: 3;
+    top: 48px;
+    left: 12px;
+    right: 12px;
+    max-height: calc(100% - 60px);
+    overflow: auto;
+    display: grid;
+    gap: 10px;
+    text-align: left;
+    padding: 12px;
+    background: #fffdf5;
+    border: 2px solid #cdbb93;
+    border-radius: 12px;
+    box-shadow: 0 10px 24px rgba(50, 28, 5, .35);
+    font-size: 13px;
+    line-height: 1.5
+}
+
+#gpool[hidden] {
+    display: none
+}
+
+#gpool>div {
+    display: grid;
+    grid-template-columns: 48px minmax(0, 1fr);
+    gap: 10px;
+    align-items: center
+}
+
+#gpool>.gph {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-bottom: 6px;
+    border-bottom: 2px dashed #cdbb93
+}
+
+#gpool button {
+    padding: 2px 10px;
+    font-size: 12px;
+    color: #3a2a1a;
+    background: #fff;
+    border-color: #d8ccae
+}
+
+#gpool canvas {
+    width: 48px;
+    height: 48px;
+    border-radius: 8px;
+    box-shadow: none;
+    background: #e8dcc0
+}
+
+#gcv {
+    width: 96px;
+    height: 96px;
+    border-radius: 12px;
+    box-shadow: none;
+    background: #e8dcc0
+}
+
+#gname {
+    font: 400 18px "Yusei Magic", "Zen Maru Gothic", sans-serif
+}
+
+#gstat {
+    margin: 2px 0 4px;
+    padding: 0;
+    list-style: none;
+    font-size: 13px;
+    line-height: 1.6
+}
+
+#gknob,
+#gcap {
+    transform-box: fill-box;
+    transform-origin: center
+}
+
+#gcap {
+    transform: scale(0)
+}
+
+#gm.spin #gknob {
+    animation: gspin .8s ease-in-out
+}
+
+#gm.spin #gcap {
+    animation: gdrop .5s .6s both cubic-bezier(.2, 1.4, .4, 1)
+}
+
+@keyframes gspin {
+    to {
+        transform: rotate(720deg)
+    }
+}
+
+@keyframes gdrop {
+    from {
+        transform: translateY(-14px) scale(0)
+    }
+
+    to {
+        transform: translateY(0) scale(1)
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    #gm.spin #gknob {
+        animation: none
+    }
+
+    #gm.spin #gcap {
+        animation: none;
+        transform: scale(1)
+    }
+}
+
+#gachaBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 88px;
+    padding: 8px 6px;
+    color: #3a2a1a;
+    background: #ffc9d6;
+    border: 2px solid #c9627f;
+    border-bottom-width: 6px;
+    border-radius: 14px
+}
+
+#gachaBtn span {
+    font: 400 18px "Yusei Magic", "Zen Maru Gothic", sans-serif
+}
+
+#gachaBtn small {
+    font-size: 11px;
+    font-weight: 700
+}
+
+#stars {
+    font-size: 36px;
+    line-height: 1;
+    letter-spacing: .12em;
+    color: #e2a31a;
+    text-shadow: 2px 2px 0 rgba(120, 80, 0, .25)
+}
+
+#stars[hidden] {
+    display: none
+}
+
+#rstat {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left
+}
+
+#rstat li {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    padding: 6px 4px;
+    border-bottom: 2px dashed #cdbb93;
+    font-size: 14px
+}
+
+#rstat b {
+    white-space: nowrap;
+    font: 400 20px "Yusei Magic", "Zen Maru Gothic", sans-serif
+}
+
+#rsp {
+    font: 400 17px/1.4 "Yusei Magic", "Zen Maru Gothic", sans-serif;
+    color: #d8492f
+}
+
+.rbtn {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+#again,
+#gpull {
+    font: 400 18px "Yusei Magic", "Zen Maru Gothic", sans-serif;
+    padding: 10px;
+    color: #fff;
+    background: #e2573c;
+    border: 2px solid #9c3521;
+    border-bottom-width: 5px;
+    border-radius: 14px
+}
+
+#edit,
+#gback {
+    font: 400 16px "Yusei Magic", "Zen Maru Gothic", sans-serif;
+    padding: 10px;
+    color: #3a2a1a;
+    background: #c8e4ff;
+    border: 2px solid #5b86b5;
+    border-bottom-width: 5px;
+    border-radius: 14px
+}
+
+@media (max-aspect-ratio:1/1) {
+    .app {
+        padding: 8px;
+        gap: 8px
+    }
+
+    .tray {
+        grid-template-columns: 1fr;
+        gap: 8px;
+        padding: 10px
+    }
+
+    h1 {
+        display: none
+    }
+
+    .notes {
+        justify-content: center
+    }
+
+    .tray {
+        gap: 6px;
+        padding: 8px
+    }
+
+    .note {
+        flex-direction: row;
+        align-items: baseline;
+        justify-content: center;
+        gap: 6px;
+        padding: 2px 10px 3px
+    }
+
+    .note b {
+        font-size: 18px
+    }
+
+    .tw {
+        padding: 4px 2px;
+        gap: 0;
+        font-size: 12px;
+        line-height: 1.35
+    }
+
+    .dot {
+        width: 22px;
+        height: 22px
+    }
+
+    #info {
+        height: 48px
+    }
+
+    #info button {
+        padding: 2px 10px
+    }
+}
+
+@media (max-height:620px) and (min-aspect-ratio:1/1) {
+    .app {
+        padding: 8px 14px 10px
+    }
+
+    h1 {
+        display: none
+    }
+
+    .tray {
+        padding: 8px 12px
+    }
+}
+
+#start,
+#squad {
+    position: fixed;
+    inset: 0;
+    z-index: 5;
+    overflow: auto;
+    display: flex;
+    padding: 28px 16px 20px;
+    background: repeating-linear-gradient(90deg, transparent 0 118px, rgba(70, 40, 10, .22) 118px 120px), repeating-linear-gradient(90deg, #dcbd90 0 120px, #d3b284 120px 240px, #dfc398 240px 360px);
+    transition: transform .5s cubic-bezier(.6, 0, .8, .4), opacity .5s
+}
+
+#start,
+#squad {
+    user-select: none;
+    -webkit-user-select: none
+}
+
+#start.bye {
+    transform: translateY(-105%) rotate(-3deg);
+    opacity: 0;
+    pointer-events: none
+}
+
+#start[hidden],
+#squad[hidden] {
+    display: none
+}
+
+.page {
+    position: relative;
+    margin: auto;
+    width: 100%;
+    max-width: 440px;
+    display: grid;
+    gap: 12px;
+    padding: 26px 20px 20px 36px;
+    text-align: center;
+    color: #3a2a1a;
+    border-radius: 6px 16px 16px 6px;
+    background: repeating-linear-gradient(transparent 0 25px, rgba(70, 125, 200, .2) 25px 26px), #fffaf0;
+    box-shadow: 0 2px 0 #e6dcc4, 0 5px 0 #f7f1e1, 0 6px 0 #d8ccae, 0 22px 40px rgba(50, 28, 5, .4);
+    animation: drop .6s cubic-bezier(.2, 1.3, .4, 1) both
+}
+
+.page::before {
+    content: "";
+    position: absolute;
+    left: 8px;
+    top: 14px;
+    bottom: 14px;
+    width: 16px;
+    background: radial-gradient(circle at 50% 8px, #5a4630 0 4px, #c9bda3 5px 6px, transparent 7px) 0 0/16px 28px
+}
+
+.page::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    top: -12px;
+    width: 112px;
+    height: 26px;
+    margin-left: -56px;
+    background: rgba(255, 205, 90, .75);
+    transform: rotate(-3deg);
+    box-shadow: 0 1px 3px rgba(60, 35, 10, .2)
+}
+
+.page>* {
+    min-width: 0
+}
+
+.page h2 {
+    margin: 0;
+    font: 400 clamp(30px, 10.5vw, 50px)/1.12 "Yusei Magic", "Zen Maru Gothic", sans-serif;
+    letter-spacing: .02em;
+    text-shadow: 3px 3px 0 rgba(255, 79, 139, .28)
+}
+
+.page h2 span {
+    display: block;
+    white-space: nowrap
+}
+
+.page h2 span:last-child {
+    color: #d8492f;
+    text-shadow: 3px 3px 0 rgba(255, 194, 51, .45)
+}
+
+.page p {
+    margin: 0;
+    color: #6d5a42;
+    font-size: 13px
+}
+
+#hero {
+    width: 100%;
+    height: auto;
+    aspect-ratio: 400/150;
+    border-radius: 0;
+    box-shadow: none;
+    cursor: pointer;
+    touch-action: manipulation
+}
+
+.hint {
+    margin-top: -10px !important;
+    font-size: 11px !important
+}
+
+.stsel {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px
+}
+
+.stsel span {
+    font-size: 13px;
+    color: #6d5a42;
+    min-width: 11em
+}
+
+.stsel button {
+    padding: 4px 12px;
+    color: #3a2a1a;
+    background: #fff;
+    border-color: #d8ccae
+}
+
+.how {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 8px;
+    margin: 0;
+    padding: 0;
+    list-style: none
+}
+
+.how li {
+    padding: 8px 4px 9px;
+    background: #ffe58a;
+    font-size: 11px;
+    line-height: 1.4;
+    box-shadow: 0 4px 7px rgba(60, 35, 10, .22);
+    border-radius: 2px 2px 10px 2px;
+    transform: rotate(-2deg)
+}
+
+.how li:nth-child(2) {
+    background: #ffc9d6;
+    transform: rotate(1.5deg)
+}
+
+.how li:nth-child(3) {
+    background: #c8e4ff;
+    transform: rotate(-1deg)
+}
+
+.how b {
+    display: block;
+    font: 400 15px/1.5 "Yusei Magic", sans-serif
+}
+
+.foes {
+    display: flex;
+    justify-content: space-around;
+    margin: 0;
+    padding: 6px 0 0;
+    list-style: none;
+    border-top: 2px dashed #cdbb93
+}
+
+.foes li {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    font-size: 12px;
+    white-space: nowrap
+}
+
+@media (max-width:359px) {
+    .foes li {
+        flex-direction: column;
+        gap: 0
+    }
+
+    .page {
+        gap: 8px;
+        padding: 22px 12px 14px 32px
+    }
+
+    .how b {
+        font-size: 13px
+    }
+
+    .how li {
+        font-size: 10px
+    }
+}
+
+.foes canvas {
+    width: 42px;
+    height: 42px;
+    border-radius: 0;
+    box-shadow: none
+}
+
+#play {
+    flex: 1 1 120px;
+    font: 400 22px "Yusei Magic", "Zen Maru Gothic", sans-serif;
+    letter-spacing: .12em;
+    white-space: nowrap;
+    padding: 12px 8px;
+    color: #fff;
+    background: #e2573c;
+    border: 2px solid #9c3521;
+    border-bottom-width: 6px;
+    border-radius: 14px;
+    transition: transform .1s
+}
+
+#play:hover {
+    transform: translateY(-2px)
+}
+
+#play:active {
+    transform: translateY(3px);
+    border-bottom-width: 3px
+}
+
+@keyframes drop {
+    from {
+        transform: translateY(-40px) rotate(3deg);
+        opacity: 0
+    }
+}
+
+@media (min-width:760px) and (max-height:860px) and (min-aspect-ratio:1/1) {
+    .page {
+        max-width: 820px;
+        grid-template-columns: 1fr 1fr;
+        column-gap: 28px;
+        align-content: center;
+        padding: 34px 30px 28px 46px
+    }
+
+    .page h2 {
+        font-size: 42px
+    }
+
+    .page header {
+        align-self: end
+    }
+
+    .demo {
+        grid-column: 2;
+        grid-row: 1/span 3;
+        align-self: center
+    }
+
+    .how {
+        grid-column: 1
+    }
+
+    .foes {
+        grid-column: 1
+    }
+
+    .menu {
+        grid-column: 1/-1
+    }
+}
+
+@media (prefers-reduced-motion:reduce) {
+    .page {
+        animation: none
+    }
+
+    #start {
+        transition: none
+    }
+}
+
+#toast {
+    position: fixed;
+    left: 50%;
+    top: 12px;
+    z-index: 4;
+    width: max-content;
+    max-width: 92%;
+    transform: translateX(-50%);
+    padding: 8px 16px;
+    background: #ffe58a;
+    color: #3a2a1a;
+    font-weight: 700;
+    border-radius: 4px;
+    box-shadow: 0 6px 14px rgba(60, 35, 10, .35);
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity .3s
+}
+
+#toast.show {
+    opacity: 1
+}
+
+#squad {
+    z-index: 6
+}
+
+.menu {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px
+}
+
+#squadBtn,
+#vsBtn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 3px;
+    min-width: 88px;
+    padding: 8px 6px;
+    color: #3a2a1a;
+    background: #c8e4ff;
+    border: 2px solid #5b86b5;
+    border-bottom-width: 6px;
+    border-radius: 14px
+}
+
+#squadBtn span,
+#vsBtn span {
+    font: 400 18px "Yusei Magic", "Zen Maru Gothic", sans-serif
+}
+
+#mini {
+    display: flex;
+    gap: 4px
+}
+
+#mini .dot {
+    width: 16px;
+    height: 16px;
+    box-shadow: inset 0 0 0 3px rgba(0, 0, 0, .16)
+}
+
+.page.sq {
+    max-width: 440px;
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.page.sq h2 {
+    font-size: 30px
+}
+
+#slots {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 8px
+}
+
+#slots button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 4px;
+    min-width: 0;
+    height: 86px;
+    padding: 4px 0;
+    white-space: nowrap;
+    color: #3a2a1a;
+    background: #fff;
+    border: 2px solid #e2573c;
+    border-radius: 14px;
+    font-size: 12px
+}
+
+#slots button.empty:disabled {
+    opacity: 1
+}
+
+#slots button.empty {
+    border: 2px dashed #b9a77f;
+    background: none;
+    color: #6d5a42
+}
+
+#slots .dot {
+    width: 44px;
+    height: 44px
+}
+
+#team {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 8px
+}
+
+#team button {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 2px;
+    padding: 8px 4px;
+    color: #3a2a1a;
+    background: #fff;
+    border-color: #d8ccae;
+    line-height: 1.35
+}
+
+#team button.on {
+    background: #ffe9e2;
+    border-color: #e2573c
+}
+
+#team .dot {
+    width: 26px;
+    height: 26px
+}
+
+#team b {
+    font-size: 13px
+}
+
+#team small {
+    font-size: 10px;
+    font-weight: 500;
+    color: #6d5a42
+}
+
+#team em {
+    font-style: normal;
+    font-size: 10px;
+    color: #a0700a
+}
+
+#team button:disabled {
+    opacity: .55
+}
+
+#done {
+    font: 400 19px "Yusei Magic", "Zen Maru Gothic", sans-serif;
+    letter-spacing: .2em;
+    padding: 9px;
+    color: #fff;
+    background: #e2573c;
+    border: 2px solid #9c3521;
+    border-bottom-width: 5px;
+    border-radius: 14px
+}
+
+@media (max-height:700px) and (max-aspect-ratio:1/1) {
+    #start {
+        padding-top: 18px
+    }
+
+    .page {
+        gap: 8px;
+        padding-top: 20px
+    }
+
+    .page h2 {
+        font-size: 34px
+    }
+
+    .page p,
+    .hint {
+        display: none
+    }
+
+    #hero {
+        aspect-ratio: 400/120;
+        object-fit: cover
+    }
+}
+
+@media (min-width:760px) and (min-aspect-ratio:1/1) and (max-height:860px) {
+    .demo {
+        grid-row: 1/span 3
+    }
+
+    .how {
+        grid-row: 2
+    }
+
+    .page {
+        row-gap: 10px;
+        padding-top: 24px;
+        padding-bottom: 18px
+    }
+
+    #start,
+    #squad {
+        padding: 18px 16px 12px
+    }
+
+    .page.sq {
+        max-width: 600px
+    }
+}
+
+#vsBtn {
+    background: #d9f2d0;
+    border-color: #5f9a50
+}
+
+
+
+
+
+#vs {
+    user-select: none;
+    -webkit-user-select: none
+}
+
+.page.vs {
+    max-width: 440px;
+    grid-template-columns: minmax(0, 1fr)
+}
+
+.page.vs h2 {
+    font-size: 30px
+}
+
+#vsc {
+    font: 400 26px "Yusei Magic", sans-serif;
+    letter-spacing: .3em;
+    text-align: center;
+    width: 100%;
+    padding: 6px;
+    border: 2px solid #cdbb93;
+    border-radius: 10px;
+    background: #fff;
+    color: #3a2a1a
+}
+
+.vsrow {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.vsrow button,
+#vsRdy {
+    color: #3a2a1a;
+    background: #fff;
+    border-color: #d8ccae
+}
+
+.vsrow button.on,
+#vsRdy.on {
+    background: #ffe9e2;
+    border-color: #e2573c
+}
+
+#vsList {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    text-align: left;
+    min-height: 3.2em
+}
+
+#vsList li {
+    padding: 4px;
+    border-bottom: 2px dashed #cdbb93
+}
+
+#vsst {
+    min-height: 2.6em
+}
+
+#opp {
+    order: -2;
+    transform: rotate(180deg);
+    pointer-events: none
+}
+
+#opp[hidden] {
+    display: none
+}
+
+#vsbar {
+    order: -1;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 6px;
+    padding: 0 8px;
+    box-sizing: border-box;
+    background: #5a3f22;
+    color: #fff;
+    font: 700 13px "Zen Maru Gothic", system-ui, sans-serif;
+    pointer-events: none
+}
+
+#vsbar[hidden] {
+    display: none
+}
+
+#vsbar.v {
+    writing-mode: vertical-rl;
+    padding: 8px 0
+}
+
+#vsbar span {
+    flex: 1;
+    text-align: center;
+    padding: 2px 6px;
+    border-radius: 6px;
+    white-space: nowrap
+}
+
+#vsbar b {
+    color: #ffd166;
+    letter-spacing: .1em
+}
